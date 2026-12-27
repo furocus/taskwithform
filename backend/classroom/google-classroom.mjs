@@ -389,10 +389,9 @@ function readFormCandidate(rawUrl, title) {
 function findTextFormCandidates(text) {
   if (typeof text !== 'string' || text === '') return []
 
-  // A candidate is deliberately limited to the three exact allowlisted host
-  // names. Trailing punctuation is not part of a URL in ordinary prose.
+  // Stop at Japanese punctuation even when there is no whitespace after the URL.
   const matches = text.match(
-    /https:\/\/(?:docs\.google\.com\/forms|forms\.google\.com|forms\.gle)\/[^\s<>"']+/gi,
+    /https:\/\/(?:docs\.google\.com\/forms|forms\.google\.com|forms\.gle)\/[^\s<>"'、。！？「」『』（）【】]+/gi,
   )
   if (matches === null) return []
 

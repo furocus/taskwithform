@@ -446,6 +446,10 @@ describe('Google Classroom service', () => {
   })
 
   it('combines published course work, materials, and announcements', async () => {
+    const description =
+      'こちら https://docs.google.com/forms/d/form-1/viewform。'
+    const announcementText =
+      '連絡「https://forms.google.com/d/form-2/viewform」、（https://forms.gle/material-short）を確認してください。'
     const fetchImplementation = vi.fn(async (requestUrl) => {
       if (requestUrl.pathname === '/v1/courses') {
         return createJsonResponse({
@@ -461,7 +465,7 @@ describe('Google Classroom service', () => {
               workType: 'ASSIGNMENT',
               creationTime: '2026-08-01T00:00:00Z',
               state: 'PUBLISHED',
-              description: 'https://docs.google.com/forms/d/form-1/viewform',
+              description,
             },
             {
               id: 'draft',
@@ -498,7 +502,7 @@ describe('Google Classroom service', () => {
           announcements: [
             {
               id: 'announcement-1',
-              text: '連絡 https://forms.google.com/d/form-2/viewform',
+              text: announcementText,
               creationTime: '2026-08-03T00:00:00Z',
             },
           ],
@@ -524,7 +528,7 @@ describe('Google Classroom service', () => {
             itemId: 'work-1',
             itemType: 'courseWork',
             title: '課題',
-            description: 'https://docs.google.com/forms/d/form-1/viewform',
+            description,
             creationTime: '2026-08-01T00:00:00Z',
             courseWorkType: 'ASSIGNMENT',
             forms: [
@@ -554,8 +558,8 @@ describe('Google Classroom service', () => {
           {
             itemId: 'announcement-1',
             itemType: 'announcement',
-            title: '連絡 https://forms.google.com/d/form-2/viewform',
-            description: '連絡 https://forms.google.com/d/form-2/viewform',
+            title: announcementText,
+            description: announcementText,
             creationTime: '2026-08-03T00:00:00Z',
             forms: [
               {
@@ -563,6 +567,13 @@ describe('Google Classroom service', () => {
                 sourceUrl: 'https://forms.google.com/d/form-2/viewform',
                 formId: 'form-2',
                 formUrl: 'https://forms.google.com/d/form-2/viewform',
+              },
+              {
+                resolution: 'resolved',
+                sourceUrl: 'https://forms.gle/material-short',
+                formId: 'material-form',
+                formUrl:
+                  'https://docs.google.com/forms/d/material-form/viewform',
               },
             ],
           },
