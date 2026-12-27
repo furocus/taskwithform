@@ -21,7 +21,7 @@ services:
   backend:
     <<: *development
     command: [npm, run, dev:backend]
-    restart: unless-stopped
+    restart: 'no'
     environment:
       <<: *development-environment
       HOST: 0.0.0.0
@@ -34,7 +34,7 @@ services:
   frontend:
     <<: *development
     command: [npm, run, dev, --, --host, 0.0.0.0, --port, '5173']
-    restart: unless-stopped
+    restart: 'no'
     environment:
       <<: *development-environment
       VITE_BACKEND_ORIGIN: http://backend:3000
@@ -48,7 +48,7 @@ services:
     <<: *development
     profiles: [mock]
     command: [npm, run, dev:mock, --, --host, 0.0.0.0, --port, '5174']
-    restart: unless-stopped
+    restart: 'no'
     ports:
       - '5174:5174'
     depends_on:

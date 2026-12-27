@@ -37,7 +37,7 @@ ClassroomとFormから課題情報を取得し、進捗を管理するWebアプ�
 
 ログを確認する場合は`./dev logs`を実行します。Composeを終了する場合は`./dev down`を使用してください。
 
-`frontend`と`backend`には`restart: unless-stopped`を設定しているため、`./dev up`で一度起動しておけば、Docker Engineの再起動後も自動的に再起動します。`./dev down`を実行した場合は意図的な停止として扱われるため、再度`./dev up`が必要です。
+開発サーバーは明示的に起動します。Docker Engineの再起動後に使うには、`./dev up`を実行してください。モックは`./dev mock`で起動します。
 
 ## Google認証なしでフロントエンドを確認する
 
